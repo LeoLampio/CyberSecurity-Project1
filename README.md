@@ -22,6 +22,15 @@ hash_all_existing_users_passwords()
 ### 3. Broken Access Control (A User Can See Another User's Notes)
 [myproject/notes/views.py](https://github.com/LeoLampio/CyberSecurity-Project1/blob/main/myproject/notes/views.py)
 
+### 4. Cross-Site Request Forgery (CSRF)
+[myproject/mysite/settings.py](https://github.com/LeoLampio/CyberSecurity-Project1/blob/main/myproject/mysite/settings.py)
+
+[myproject/templates/register.html](https://github.com/LeoLampio/CyberSecurity-Project1/blob/main/myproject/templates/register.html)
+
+[myproject/templates/login.html](https://github.com/LeoLampio/CyberSecurity-Project1/blob/main/myproject/templates/login.html)
+
+[myproject/templates/add_note.html](https://github.com/LeoLampio/CyberSecurity-Project1/blob/main/myproject/templates/add_note.html)
+
 ## How to run the application
 
 ### Clone repository
