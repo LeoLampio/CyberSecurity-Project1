@@ -4,7 +4,20 @@ Cyber Security Base 2026 - Introduction to Cyber Security: MOOC Course Project
 ## Flaws in this project
 
 ### 1. Injection (SQL Injection)
-[users/views.py](https://github.com/LeoLampio/CyberSecurity-Project1/blob/main/myproject/users/views.py)
+[myproject/users/views.py](https://github.com/LeoLampio/CyberSecurity-Project1/blob/main/myproject/users/views.py)
+
+### 2. Identification and Authentication Failures (Storing Password in Plain Text)
+[myproject/users/models.py](https://github.com/LeoLampio/CyberSecurity-Project1/blob/main/myproject/users/models.py)
+
+If you made an account before fixing the flaw, then you can apply the fix to said account by running the code below. Make sure to fix the flaw in the code before doing this.
+```
+cd myproject
+
+python manage.py shell
+
+from users.models import hash_all_existing_users_passwords
+hash_all_existing_users_passwords()
+```
 
 ## How to run the application
 
