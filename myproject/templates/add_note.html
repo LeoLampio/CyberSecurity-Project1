@@ -9,7 +9,12 @@
 {% endif %}
 
 <form method="POST">
-  {% csrf_token %}
+  <!-- FLAW 4: Cross-Site Request Forgery (CSRF) -->
+   
+  <!-- FLAW 4 FIX -->
+  <!-- - - uncomment this section to fix - - -->
+  <!-- {% csrf_token %} -->
+  
   <input type="text" name="note_title" placeholder="title" size="40"><br><br>
   <textarea name="note_desc" placeholder="description (optional)" rows="7" cols="40">{{ written_desc }}</textarea><br><br>
   <input type="submit" value="Add Note">

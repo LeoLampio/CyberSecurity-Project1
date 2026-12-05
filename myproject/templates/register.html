@@ -9,7 +9,12 @@
 {% endif %}
 
 <form method="POST">
-  {% csrf_token %}
+  <!-- FLAW 4: Cross-Site Request Forgery (CSRF) -->
+   
+  <!-- FLAW 4 FIX -->
+  <!-- - - uncomment this section to fix - - -->
+  <!-- {% csrf_token %} -->
+  
   <div style="margin-bottom: 0.5%;">
     <label for="username">Create Username:</label><br>
     <input type="text" id="username" name="username"><br>
