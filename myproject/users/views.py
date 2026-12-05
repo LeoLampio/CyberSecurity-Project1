@@ -1,0 +1,75 @@
+from django.shortcuts import render, redirect
+from users.models import User
+
+def register(request):
+  if (request.session.has_key("user_id")):
+    return redirect("/")
+  
+  if (request.method == "POST"):
+    input_username = request.POST.get("username")
+    input_password1 = request.POST.get("password")
+    input_password2 = request.POST.get("confirm_password")
+
+    if (len(input_username) == 0):
+      return render(request, "register.html", {"error_message": "Please input your chosen username."})
+
+    try:
+      found_user = User.objects.get(username=input_username)
+      return render(request, "register.html", {"error_message": "Username is taken."})
+    except (User.DoesNotExist):
+      pass
+
+    if (len(input_password1) < 5):
+      return render(request, "register.html", {"error_message": "Password needs to be at least 5 characters long."})
+
+    if (input_password1 != input_password2):
+      return render(request, "register.html", {"error_message": "Passwords do not match."})
+
+    new_user = User(username=input_username, password=input_password1)
+    new_user.save()
+
+    request.session["user_id"] = new_user.id
+    request.session["username"] = new_user.username
+    return redirect("/")
+  
+  return render(request, "register.html")
+
+def login(request):
+  if (request.session.has_key("user_id")):
+    return redirect("/")
+  
+  if (request.method == "POST"):
+    input_username = request.POST.get("username")
+    input_password = request.POST.get("password")
+    
+    try:
+      found_user = User.objects.get(username=input_username)
+    except (User.DoesNotExist):
+      return render(request, "login.html", {"error_message": "Incorrect username."})
+
+    if (not found_user.is_password_correct(input_password)):
+      return render(request, "login.html", {"error_message": "Incorrect password."})
+
+    request.session["user_id"] = found_user.id
+    request.session["username"] = found_user.username
+    return redirect("/")
+  
+  return render(request, "login.html")
+
+def logout(request):
+  if (not request.session.has_key("user_id")):
+    return redirect("/")
+  
+  request.session.flush()
+  return redirect("/")
+
+def delete_account(request):
+  if (not request.session.has_key("user_id")):
+    return redirect("/")
+
+  current_id = request.session["user_id"]
+  u = User.objects.get(pk=current_id)
+  u.delete()
+
+  request.session.flush()
+  return redirect("/")

@@ -1,0 +1,18 @@
+{% extends "layout.html" %}
+
+{% block content %}
+
+<h1>Create A New Note</h1>
+
+{% if error_message %}
+<p style="color:red;">{{error_message}}</p>
+{% endif %}
+
+<form method="POST">
+  {% csrf_token %}
+  <input type="text" name="note_title" placeholder="title" size="40"><br><br>
+  <textarea name="note_desc" placeholder="description (optional)" rows="7" cols="40">{{ written_desc }}</textarea><br><br>
+  <input type="submit" value="Add Note">
+</form>
+
+{% endblock %}

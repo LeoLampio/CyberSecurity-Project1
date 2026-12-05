@@ -1,0 +1,29 @@
+{% extends "layout.html" %}
+
+{% block content %}
+
+<h1>{{ note_to_view.title }}</h1>
+
+{% if is_recent == True %}
+
+<h3 style="display: inline;">Created: <i>{{ note_to_view.add_date.time }}</i></h3>
+
+{% else %}
+
+<h3 style="display: inline;">Created: <i>{{ note_to_view.add_date.date }}</i></h3>
+
+{% endif %}
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="/notes/{{ note_to_view.id }}/delete/">Delete Note</a>
+
+{% if has_desc == True %}
+
+<p>{{ note_to_view.desc }}</p>
+
+{% else %}
+
+<br><br><i>no description given</i>
+
+{% endif %}
+
+{% endblock %}

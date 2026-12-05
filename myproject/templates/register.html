@@ -1,0 +1,28 @@
+{% extends "layout.html" %}
+
+{% block content %}
+
+<h1>Register Page</h1>
+
+{% if error_message %}
+<p style="color:red;">{{error_message}}</p>
+{% endif %}
+
+<form method="POST">
+  {% csrf_token %}
+  <div style="margin-bottom: 0.5%;">
+    <label for="username">Create Username:</label><br>
+    <input type="text" id="username" name="username"><br>
+  </div>
+  <div style="margin-bottom: 0.5%;">
+    <label for="password">Create Password:</label><br>
+    <input type="password" id="password" name="password"><br>
+  </div>
+  <div style="margin-bottom: 0.5%;">
+    <label for="confirm_password">Enter Password Again:</label><br>
+    <input type="password" id="confirm_password" name="confirm_password"><br><br>
+  </div>
+  <input type="submit" value="Create Account">
+</form>
+
+{% endblock %}

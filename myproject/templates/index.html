@@ -1,0 +1,37 @@
+{% extends "layout.html" %}
+
+{% block content %}
+
+{% if request.session.user_id %}
+
+<h1>Hello {{ request.session.username }}!</h1>
+
+<a href="/logout/">Logout</a>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<a href="/add/">Add New Note</a>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<a href="/delete_account/">Delete Your Account</a>
+
+{% if latest_notes %}
+  <h3>Your Notes:</h3>
+  {% for note in latest_notes %}
+      <a href="/notes/{{ note.id }}">{{ note.title }}</a><br><br>
+  {% endfor %}
+{% else %}
+  <br><br><i>No notes...</i>
+{% endif %}
+
+{% else %}
+
+<h1>Welcome!</h1>
+<h3>To access the notes app, you need an account.</h3>
+
+<p>Already have an account</p>
+<a href="/login/">Login</a>
+
+<p>Do not have an account</p>
+<a href="/register/">Register</a>
+
+{% endif %}
+
+{% endblock %}
