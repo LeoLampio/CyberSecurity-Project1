@@ -1,4 +1,5 @@
 from django.shortcuts import render, redirect
+from django.db import connection
 from users.models import User
 
 def register(request):
@@ -13,11 +14,21 @@ def register(request):
     if (len(input_username) == 0):
       return render(request, "register.html", {"error_message": "Please input your chosen username."})
 
-    try:
-      found_user = User.objects.get(username=input_username)
+    # FLAW 1: Injection (SQL Injection)
+    # - - comment this section to fix - -
+    cursor = connection.cursor()
+    cursor.execute(f"SELECT * FROM users_user WHERE username = '{input_username}'")
+    found_user = cursor.fetchone()
+    if (found_user):
       return render(request, "register.html", {"error_message": "Username is taken."})
-    except (User.DoesNotExist):
-      pass
+    
+    # FLAW 1 FIX
+    # - - uncomment this section to fix - -
+    # try:
+    #   found_user = User.objects.get(username=input_username)
+    #   return render(request, "register.html", {"error_message": "Username is taken."})
+    # except (User.DoesNotExist):
+    #   pass
 
     if (len(input_password1) < 5):
       return render(request, "register.html", {"error_message": "Password needs to be at least 5 characters long."})
