@@ -19,6 +19,9 @@ from users.models import hash_all_existing_users_passwords
 hash_all_existing_users_passwords()
 ```
 
+### 3. Broken Access Control (A User Can See Another User's Notes)
+[myproject/notes/views.py](https://github.com/LeoLampio/CyberSecurity-Project1/blob/main/myproject/notes/views.py)
+
 ## How to run the application
 
 ### Clone repository
