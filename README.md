@@ -1,6 +1,11 @@
 # CyberSecurity-Project1
 Cyber Security Base 2026 - Introduction to Cyber Security: MOOC Course Project
 
+## Flaws in this project
+
+### 1. Injection (SQL Injection)
+[users/views.py](https://github.com/LeoLampio/CyberSecurity-Project1/blob/main/myproject/users/views.py)
+
 ## How to run the application
 
 ### Clone repository
