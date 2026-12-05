@@ -44,8 +44,12 @@ def view_note(request, note_id):
   except (Note.DoesNotExist):
     return redirect("/")
 
-  if (request.session["user_id"] != current_note.owner.id):
-    return redirect("/")
+  # FLAW 3: Broken Access Control (A User Can See Another User's Notes)
+  
+  # FLAW 3 FIX
+  # - - uncomment this section to fix - -
+  # if (request.session["user_id"] != current_note.owner.id):
+  #   return redirect("/")
   
   return render(request, "view_note.html", {"note_to_view": current_note, "is_recent": current_note.was_added_today(), "has_desc": len(current_note.desc) != 0})
 
