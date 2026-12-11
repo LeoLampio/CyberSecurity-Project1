@@ -31,6 +31,16 @@ hash_all_existing_users_passwords()
 
 [myproject/templates/add_note.html](https://github.com/LeoLampio/CyberSecurity-Project1/blob/main/myproject/templates/add_note.html)
 
+### 5. Vulnerable and Outdated Components (Outdated sqlparse Component)
+[requirements.txt](https://github.com/LeoLampio/CyberSecurity-Project1/blob/main/requirements.txt)
+
+After fixing the flaw, install dependencies again.
+```
+cd CyberSecurity-Project1
+
+pip install -r requirements.txt
+```
+
 ## How to run the application
 
 ### Clone repository
