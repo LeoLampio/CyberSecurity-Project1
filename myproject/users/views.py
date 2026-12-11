@@ -17,10 +17,13 @@ def register(request):
     # FLAW 1: Injection (SQL Injection)
     # - - comment this section to fix - -
     cursor = connection.cursor()
-    cursor.execute(f"SELECT * FROM users_user WHERE username = '{input_username}'")
-    found_user = cursor.fetchone()
-    if (found_user):
-      return render(request, "register.html", {"error_message": "Username is taken."})
+    try:
+      cursor.execute(f"SELECT * FROM users_user WHERE username = '{input_username}'")
+      found_user = cursor.fetchone()
+      if (found_user):
+        return render(request, "register.html", {"error_message": "Username is taken."})
+    except:
+      return render(request, "register.html", {"error_message": "Something went wrong."})
     
     # FLAW 1 FIX
     # - - uncomment this section to fix - -

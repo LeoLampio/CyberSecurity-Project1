@@ -51,7 +51,12 @@ def view_note(request, note_id):
   # if (request.session["user_id"] != current_note.owner.id):
   #   return redirect("/")
   
-  return render(request, "view_note.html", {"note_to_view": current_note, "is_recent": current_note.was_added_today(), "has_desc": len(current_note.desc) != 0})
+  return render(request, "view_note.html", {
+    "note_to_view": current_note, 
+    "local_time": current_note.get_local_time(), 
+    "is_recent": current_note.was_added_today(), 
+    "has_desc": len(current_note.desc) != 0
+  })
 
 def delete_note(request, note_id):
   if (not request.session.has_key("user_id")):

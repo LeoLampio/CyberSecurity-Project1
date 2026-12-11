@@ -12,5 +12,8 @@ class Note(models.Model):
     return self.title
 
   def was_added_today(self):
-    return self.add_date.date() == timezone.now().date()
+    return self.get_local_time().date() == timezone.localtime().date()
+
+  def get_local_time(self):
+    return timezone.localtime(self.add_date)
 
