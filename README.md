@@ -60,8 +60,18 @@ git clone https://github.com/LeoLampio/CyberSecurity-Project1.git
 cd CyberSecurity-Project1
 
 python -m venv venv
+```
 
+### Activate virtual environment
+
+Linux/Mac
+```
 source venv/bin/activate
+```
+
+Windows
+```
+venv\Scripts\activate
 ```
 
 ### Install dependencies
