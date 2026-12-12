@@ -1,6 +1,8 @@
 # CyberSecurity-Project1
 Cyber Security Base 2026 - Introduction to Cyber Security: MOOC Course Project
 
+The app contains 4 flaws from [OWASP 2021](https://top10.owasp.org/2021/) + CSRF
+
 ## Flaws in this project
 
 ### 1. Injection (SQL Injection)
@@ -42,6 +44,9 @@ pip install -r requirements.txt
 ```
 
 ## How to run the application
+
+> [!NOTE]
+> Requires python and django to be installed
 
 ### Clone repository
 
