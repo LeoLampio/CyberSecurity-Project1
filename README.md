@@ -43,6 +43,11 @@ cd CyberSecurity-Project1
 pip install -r requirements.txt
 ```
 
+If you want to see the newest up to date versions, run the command below.
+```
+pip list --outdated
+```
+
 ## How to run the application
 
 > [!NOTE]
