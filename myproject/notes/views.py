@@ -69,6 +69,9 @@ def delete_note(request, note_id):
 
   if (request.session["user_id"] != current_note.owner.id):
     return redirect("/")
+  
+  if (request.method == "POST"):
+    current_note.delete()
+    return redirect("/")
 
-  current_note.delete()
-  return redirect("/")
+  return redirect(f"/notes/{note_id}")

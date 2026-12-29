@@ -81,9 +81,17 @@ def delete_account(request):
   if (not request.session.has_key("user_id")):
     return redirect("/")
 
-  current_id = request.session["user_id"]
-  u = User.objects.get(pk=current_id)
-  u.delete()
+  if (request.method == "POST"):
+    input_password = request.POST.get("password_confirm")
+    current_id = request.session["user_id"]
+    current_user = User.objects.get(pk=current_id)
 
-  request.session.flush()
-  return redirect("/")
+    if (not current_user.is_password_correct(input_password)):
+      return render(request, "delete_account.html", {"error_message": "Incorrect password."})
+    
+    current_user.delete()
+
+    request.session.flush()
+    return redirect("/")
+
+  return render(request, "delete_account.html")

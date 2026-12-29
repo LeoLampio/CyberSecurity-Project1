@@ -1,0 +1,24 @@
+{% extends "layout.html" %}
+
+{% block content %}
+
+<h2>{{ request.session.username }} are you sure you want to delete your account?</h2>
+
+{% if error_message %}
+<p style="color:red;">{{error_message}}</p>
+{% endif %}
+
+<p>If so, please input your password to confirm.</p>
+
+<form method="POST">
+  <!-- FLAW 4: Cross-Site Request Forgery (CSRF) -->
+   
+  <!-- FLAW 4 FIX -->
+  <!-- - - uncomment this section to fix - - -->
+  <!-- {% csrf_token %} -->
+  
+  <input type="password" name="password_confirm"><br><br>
+  <input type="submit" value="Delete Account">
+</form>
+
+{% endblock %}

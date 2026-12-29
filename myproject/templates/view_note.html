@@ -14,7 +14,17 @@
 
 {% endif %}
 
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="/notes/{{ note_to_view.id }}/delete/">Delete Note</a>
+<br><br>
+
+<form action="{{ note_to_view.id }}/delete/" method="POST">
+  <!-- FLAW 4: Cross-Site Request Forgery (CSRF) -->
+   
+  <!-- FLAW 4 FIX -->
+  <!-- - - uncomment this section to fix - - -->
+  <!-- {% csrf_token %} -->
+  
+  <input type="submit" value="Delete Note">
+</form>
 
 {% if has_desc == True %}
 
@@ -22,7 +32,7 @@
 
 {% else %}
 
-<br><br><i>no description given</i>
+<br><i>no description given</i>
 
 {% endif %}
 
