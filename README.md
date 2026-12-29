@@ -6,10 +6,10 @@ The app contains 4 flaws from [OWASP 2021](https://top10.owasp.org/2021/) + CSRF
 ## Flaws in this project
 
 ### 1. Injection (SQL Injection)
-[myproject/users/views.py](https://github.com/LeoLampio/CyberSecurity-Project1/blob/main/myproject/users/views.py)
+[myproject/users/views.py](https://github.com/LeoLampio/CyberSecurity-Project1/blob/main/myproject/users/views.py#L17)
 
 ### 2. Identification and Authentication Failures (Storing Password in Plain Text)
-[myproject/users/models.py](https://github.com/LeoLampio/CyberSecurity-Project1/blob/main/myproject/users/models.py)
+[myproject/users/models.py](https://github.com/LeoLampio/CyberSecurity-Project1/blob/main/myproject/users/models.py#L11)
 
 If you made an account before fixing the flaw, then you can apply the fix to said account by running the code below. Make sure to fix the flaw in the code before doing this.
 ```
@@ -22,20 +22,20 @@ hash_all_existing_users_passwords()
 ```
 
 ### 3. Broken Access Control (A User Can See Another User's Notes)
-[myproject/notes/views.py](https://github.com/LeoLampio/CyberSecurity-Project1/blob/main/myproject/notes/views.py)
+[myproject/notes/views.py](https://github.com/LeoLampio/CyberSecurity-Project1/blob/main/myproject/notes/views.py#L47)
 
 ### 4. Cross-Site Request Forgery (CSRF)
-[myproject/mysite/settings.py](https://github.com/LeoLampio/CyberSecurity-Project1/blob/main/myproject/mysite/settings.py)
+[myproject/mysite/settings.py](https://github.com/LeoLampio/CyberSecurity-Project1/blob/main/myproject/mysite/settings.py#L44)
 
-[myproject/templates/register.html](https://github.com/LeoLampio/CyberSecurity-Project1/blob/main/myproject/templates/register.html)
+[myproject/templates/register.html](https://github.com/LeoLampio/CyberSecurity-Project1/blob/main/myproject/templates/register.html#L12)
 
-[myproject/templates/login.html](https://github.com/LeoLampio/CyberSecurity-Project1/blob/main/myproject/templates/login.html)
+[myproject/templates/login.html](https://github.com/LeoLampio/CyberSecurity-Project1/blob/main/myproject/templates/login.html#L12)
 
-[myproject/templates/add_note.html](https://github.com/LeoLampio/CyberSecurity-Project1/blob/main/myproject/templates/add_note.html)
+[myproject/templates/add_note.html](https://github.com/LeoLampio/CyberSecurity-Project1/blob/main/myproject/templates/add_note.html#L12)
 
-[myproject/templates/view_note.html](https://github.com/LeoLampio/CyberSecurity-Project1/blob/main/myproject/templates/view_note.html)
+[myproject/templates/view_note.html](https://github.com/LeoLampio/CyberSecurity-Project1/blob/main/myproject/templates/view_note.html#L20)
 
-[myproject/templates/delete_account.html](https://github.com/LeoLampio/CyberSecurity-Project1/blob/main/myproject/templates/delete_account.html)
+[myproject/templates/delete_account.html](https://github.com/LeoLampio/CyberSecurity-Project1/blob/main/myproject/templates/delete_account.html#L14)
 
 ### 5. Vulnerable and Outdated Components (Outdated sqlparse Component)
 [requirements.txt](https://github.com/LeoLampio/CyberSecurity-Project1/blob/main/requirements.txt)
