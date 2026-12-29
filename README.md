@@ -33,6 +33,10 @@ hash_all_existing_users_passwords()
 
 [myproject/templates/add_note.html](https://github.com/LeoLampio/CyberSecurity-Project1/blob/main/myproject/templates/add_note.html)
 
+[myproject/templates/view_note.html](https://github.com/LeoLampio/CyberSecurity-Project1/blob/main/myproject/templates/view_note.html)
+
+[myproject/templates/delete_account.html](https://github.com/LeoLampio/CyberSecurity-Project1/blob/main/myproject/templates/delete_account.html)
+
 ### 5. Vulnerable and Outdated Components (Outdated sqlparse Component)
 [requirements.txt](https://github.com/LeoLampio/CyberSecurity-Project1/blob/main/requirements.txt)
 
