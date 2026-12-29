@@ -8,7 +8,7 @@ The app contains 4 flaws from [OWASP 2021](https://top10.owasp.org/2021/) + CSRF
 ### 1. Injection (SQL Injection)
 [myproject/users/views.py](https://github.com/LeoLampio/CyberSecurity-Project1/blob/main/myproject/users/views.py#L17)
 
-### 2. Identification and Authentication Failures (Storing Password in Plain Text)
+### 2. Cryptographic Failures (Storing Password in Plain Text)
 [myproject/users/models.py](https://github.com/LeoLampio/CyberSecurity-Project1/blob/main/myproject/users/models.py#L11)
 
 If you made an account before fixing the flaw, then you can apply the fix to said account by running the code below. Make sure to fix the flaw in the code before doing this.
@@ -37,20 +37,8 @@ hash_all_existing_users_passwords()
 
 [myproject/templates/delete_account.html](https://github.com/LeoLampio/CyberSecurity-Project1/blob/main/myproject/templates/delete_account.html#L14)
 
-### 5. Vulnerable and Outdated Components (Outdated sqlparse Component)
-[requirements.txt](https://github.com/LeoLampio/CyberSecurity-Project1/blob/main/requirements.txt)
-
-After fixing the flaw, install dependencies again.
-```
-cd CyberSecurity-Project1
-
-pip install -r requirements.txt
-```
-
-If you want to see the newest up to date versions, run the command below.
-```
-pip list --outdated
-```
+### 5. Identification and Authentication Failures (Logging In Can Be Brute Forced)
+*WIP*
 
 ## How to run the application
 
