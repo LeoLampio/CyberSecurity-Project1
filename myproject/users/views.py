@@ -1,3 +1,5 @@
+from django.contrib.auth.password_validation import validate_password
+from django.core.exceptions import ValidationError
 from django.shortcuts import render, redirect
 from django.db import connection
 from users.models import User
@@ -12,7 +14,7 @@ def register(request):
     input_password2 = request.POST.get("confirm_password")
 
     if (len(input_username) == 0):
-      return render(request, "register.html", {"error_message": "Please input your chosen username."})
+      return render(request, "register.html", {"error_message": ["Please input your chosen username."]})
 
     # FLAW 1: Injection (SQL Injection)
     # - - comment this section to fix - -
@@ -21,24 +23,30 @@ def register(request):
       cursor.execute(f"SELECT * FROM users_user WHERE username = '{input_username}'")
       found_user = cursor.fetchone()
       if (found_user):
-        return render(request, "register.html", {"error_message": "Username is taken."})
+        return render(request, "register.html", {"error_message": ["Username is taken."]})
     except:
-      return render(request, "register.html", {"error_message": "Something went wrong."})
+      return render(request, "register.html", {"error_message": ["Something went wrong."]})
     
     # FLAW 1 FIX
     # - - uncomment this section to fix - -
     # try:
     #   found_user = User.objects.get(username=input_username)
-    #   return render(request, "register.html", {"error_message": "Username is taken."})
+    #   return render(request, "register.html", {"error_message": ["Username is taken."]})
     # except (User.DoesNotExist):
     #   pass
 
-    if (len(input_password1) < 5):
-      return render(request, "register.html", {"error_message": "Password needs to be at least 5 characters long."})
-
     if (input_password1 != input_password2):
-      return render(request, "register.html", {"error_message": "Passwords do not match."})
+      return render(request, "register.html", {"error_message": ["Passwords do not match."], "written_username": input_username})
 
+    # FLAW 5: Identification and Authentication Failures (Weak Passwords)
+    
+    # FLAW 5 FIX
+    # - - uncomment this section to fix - -
+    try:
+      validate_password(input_password1, User(username=input_username))
+    except ValidationError as error:
+      return render(request, "register.html", {"error_message": error.messages, "written_username": input_username})
+    
     new_user = User(username=input_username, password=input_password1)
     new_user.save()
 
@@ -62,7 +70,7 @@ def login(request):
       return render(request, "login.html", {"error_message": "Incorrect username."})
 
     if (not found_user.is_password_correct(input_password)):
-      return render(request, "login.html", {"error_message": "Incorrect password."})
+      return render(request, "login.html", {"error_message": "Incorrect password.", "written_username": input_username})
 
     request.session["user_id"] = found_user.id
     request.session["username"] = found_user.username

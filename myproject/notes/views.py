@@ -33,7 +33,7 @@ def add_note(request):
 
     return redirect("/")
     
-  return render(request, "add_note.html", {"written_desc": ""})
+  return render(request, "add_note.html")
 
 def view_note(request, note_id):
   if (not request.session.has_key("user_id")):

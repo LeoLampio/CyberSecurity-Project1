@@ -5,7 +5,9 @@
 <h1>Register Page</h1>
 
 {% if error_message %}
-<p style="color:red;">{{error_message}}</p>
+{% for err in error_message %}
+<p style="color:red;">{{err}}</p>
+{% endfor %}
 {% endif %}
 
 <form method="POST">
@@ -17,7 +19,7 @@
   
   <div style="margin-bottom: 0.5%;">
     <label for="username">Create Username:</label><br>
-    <input type="text" id="username" name="username"><br>
+    <input type="text" id="username" name="username" value="{{written_username}}"><br>
   </div>
   <div style="margin-bottom: 0.5%;">
     <label for="password">Create Password:</label><br>

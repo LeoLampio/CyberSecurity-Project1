@@ -8,7 +8,7 @@ class User(models.Model):
   def __str__(self):
     return self.username
 
-  # FLAW 2: Identification and Authentication Failures (Storing Password in Plain Text)
+  # FLAW 2: Cryptographic Failures (Storing Password in Plain Text)
   # - - comment this section to fix - -
   def is_password_correct(self, raw_password):
     return raw_password == self.password
