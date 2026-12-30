@@ -42,10 +42,10 @@ def register(request):
     
     # FLAW 5 FIX
     # - - uncomment this section to fix - -
-    try:
-      validate_password(input_password1, User(username=input_username))
-    except ValidationError as error:
-      return render(request, "register.html", {"error_message": error.messages, "written_username": input_username})
+    # try:
+    #   validate_password(input_password1, User(username=input_username))
+    # except ValidationError as error:
+    #   return render(request, "register.html", {"error_message": error.messages, "written_username": input_username})
     
     new_user = User(username=input_username, password=input_password1)
     new_user.save()
